@@ -1,0 +1,6 @@
+/vendor/
+/runtime/
+/results/
+/artifacts/
+/test-results.json
+/benchmark-results.json

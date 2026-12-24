@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ascii_lf",
+    "filename": "views/ascii_lf.blade.php"
+  },
+  {
+    "id": "ascii_crlf",
+    "filename": "views/ascii_crlf.blade.php"
+  },
+  {
+    "id": "utf8_lf",
+    "filename": "views/utf8_lf.blade.php"
+  },
+  {
+    "id": "utf8_crlf",
+    "filename": "views/utf8_crlf.blade.php"
+  },
+  {
+    "id": "utf8_same_line",
+    "filename": "views/utf8_same_line.blade.php"
+  },
+  {
+    "id": "quoted_gt_lf",
+    "filename": "views/quoted_gt_lf.blade.php"
+  },
+  {
+    "id": "utf8_attribute",
+    "filename": "views/utf8_attribute.blade.php"
+  },
+  {
+    "id": "ascii_blank_lines",
+    "filename": "views/ascii_blank_lines.blade.php"
+  }
+]

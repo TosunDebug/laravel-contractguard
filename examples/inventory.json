@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "metadata": {
+    "framework_version": "13.49.0",
+    "generated_by": "supplied_json",
+    "captured_at": "2026-12-24T00:00:00Z"
+  },
+  "routes": [
+    {
+      "name": "entries.store",
+      "methods": [
+        "POST"
+      ],
+      "uri": "entries",
+      "domain": null
+    },
+    {
+      "name": "entries.index",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "uri": "entries",
+      "domain": null
+    },
+    {
+      "name": "entries.update",
+      "methods": [
+        "PUT"
+      ],
+      "uri": "entries/{entry}",
+      "domain": null
+    }
+  ]
+}

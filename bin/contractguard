@@ -1,0 +1,43 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+require_once dirname(__DIR__).'/src/Report.php';
+if (PHP_VERSION_ID < 80300) {
+    fwrite(STDOUT, \TosunDebug\ContractGuard\Report::json(\TosunDebug\ContractGuard\Report::invalid('unsupported_php_version')));
+    exit(2);
+}
+set_error_handler(static function (int $severity): bool {
+    if (!(error_reporting() & $severity)) return true;
+    throw new RuntimeException('runtime_warning');
+});
+try {
+    $autoload = $GLOBALS['_composer_autoload_path'] ?? null;
+    if (!is_string($autoload)) {
+        $development = dirname(__DIR__).'/vendor/autoload.php';
+        $installed = dirname(__DIR__, 3).'/autoload.php';
+        $autoload = is_file($development) ? $development : $installed;
+    }
+    if (!is_file($autoload)) throw new RuntimeException('dependencies_unavailable');
+    // The tool must be installed outside the source root it inspects.
+    // Composer proxies set the autoload path without executing that loader.
+    $dependencyPath = str_replace('\\', '/', realpath($autoload) ?: $autoload);
+    if (PHP_OS_FAMILY === 'Windows') $dependencyPath = strtolower($dependencyPath);
+    foreach ($argv as $index => $argument) {
+        $root = $argument === '--root' ? ($argv[$index + 1] ?? '') : (str_starts_with($argument, '--root=') ? substr($argument, 7) : null);
+        if ($root === null || $root === '' || str_contains($root, "\0")) continue;
+        $realRoot = realpath($root);
+        if ($realRoot === false) continue;
+        $prefix = rtrim(str_replace('\\', '/', $realRoot), '/').'/';
+        if (PHP_OS_FAMILY === 'Windows') $prefix = strtolower($prefix);
+        if (str_starts_with($dependencyPath, $prefix)) {
+            fwrite(STDOUT, \TosunDebug\ContractGuard\Report::json(\TosunDebug\ContractGuard\Report::invalid('tool_installation_inside_target')));
+            exit(2);
+        }
+    }
+    require_once $autoload;
+} catch (Throwable) {
+    fwrite(STDOUT, \TosunDebug\ContractGuard\Report::json(\TosunDebug\ContractGuard\Report::invalid('dependencies_unavailable')));
+    exit(2);
+}
+exit(\TosunDebug\ContractGuard\Cli::run($argv));

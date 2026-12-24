@@ -1,0 +1,60 @@
+name: ContractGuard CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            php: '8.3'
+            framework: '^12.0'
+          - os: ubuntu-24.04
+            php: '8.4'
+            framework: '^13.0'
+          - os: windows-2022
+            php: '8.4'
+            framework: '^13.0'
+    runs-on: ${{ matrix.os }}
+    env:
+      COMPOSER_ROOT_VERSION: '0.1.0'
+      CG_TEST_RESULT_FILE: test-results.json
+      CG_BENCHMARK_RESULT_FILE: benchmark-results.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring
+          tools: composer:v2
+          coverage: none
+      - name: Validate package metadata
+        run: composer validate --strict
+      - name: Resolve explicit framework matrix
+        run: composer update --with "laravel/framework:${{ matrix.framework }}" --no-scripts --no-plugins --prefer-dist --no-interaction --no-progress
+      - name: PHP syntax
+        run: php tests/lint.php
+      - name: Functional and native CLI acceptance
+        run: composer test
+      - name: Measured benchmark
+        if: matrix.os == 'ubuntu-24.04' && matrix.php == '8.4'
+        run: php tests/benchmark.php
+      - name: Composer archive
+        run: composer archive --format=zip --dir=artifacts --file=tosundebug-laravel-contractguard-0.1.0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contractguard-${{ matrix.os }}-php${{ matrix.php }}
+          path: |
+            test-results.json
+            benchmark-results.json
+            artifacts/*.zip
+          if-no-files-found: warn
