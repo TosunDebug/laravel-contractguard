@@ -25,13 +25,13 @@ php bin/contractguard --version
 For a PHP 8.3 / Laravel 12 development resolution:
 
 ```sh
-composer update --with "laravel/framework:^12.0" --no-scripts --no-plugins
+composer update --with "laravel/framework:12.*" --no-scripts --no-plugins
 ```
 
 Once the tagged package is available in Packagist, a separate tool directory can install it with:
 
 ```sh
-composer require --no-scripts --no-plugins tosundebug/laravel-contractguard:^0.1
+composer require --no-scripts --no-plugins "tosundebug/laravel-contractguard:0.1.*"
 php vendor/tosundebug/laravel-contractguard/bin/contractguard --help
 ```
 
