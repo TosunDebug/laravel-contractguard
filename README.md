@@ -1,5 +1,19 @@
 # Laravel ContractGuard
 
+[![CI](https://github.com/TosunDebug/laravel-contractguard/actions/workflows/ci.yml/badge.svg)](https://github.com/TosunDebug/laravel-contractguard/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Find a Blade form that submits with a method its Laravel route does not accept, without booting the application. After installing ([below](#install-in-a-separate-tool-directory)):
+
+```text
+# vendor/tosundebug/laravel-contractguard/examples/broken/form.blade.php posts to a GET/HEAD route:
+#   <form action="{{ route('entries.index') }}" method="POST">
+$ php vendor/tosundebug/laravel-contractguard/bin/contractguard check --root vendor/tosundebug/laravel-contractguard/examples/broken --inventory vendor/tosundebug/laravel-contractguard/examples/inventory.json --format text
+ContractGuard 0.1.0: findings (exit 1)
+Scope: static declarations and supplied inventory; runtime behavior is not proven.
+form.blade.php:1:1 CG002_METHOD_MISMATCH
+Files: 1; forms: 1; findings: 1; unknowns: 0
+```
+
 ContractGuard checks two relationships between static Blade form declarations and a supplied Laravel route inventory:
 
 - **CG001_ROUTE_ABSENT:** a literal named route is absent from an inventory explicitly marked complete.
@@ -15,6 +29,17 @@ Keep the tool's Composer installation **outside the application being inspected*
 
 Requirements: PHP 8.3+, mbstring and Composer 2. The dependency constraints cover Laravel 12/13; the source lockfile is the PHP 8.4 / Laravel 13 development resolution. See the CI matrix for actual platform results.
 
+The package is not registered on Packagist yet. A separate tool directory can install the tagged release through a Composer VCS repository:
+
+```sh
+mkdir contractguard-tool
+cd contractguard-tool
+composer init --no-interaction --name=local/contractguard-tool
+composer config repositories.contractguard vcs https://github.com/TosunDebug/laravel-contractguard
+composer require --no-scripts --no-plugins "tosundebug/laravel-contractguard:0.1.*"
+php vendor/tosundebug/laravel-contractguard/bin/contractguard --help
+```
+
 For a source checkout:
 
 ```sh
@@ -26,13 +51,6 @@ For a PHP 8.3 / Laravel 12 development resolution:
 
 ```sh
 composer update --with "laravel/framework:12.*" --no-scripts --no-plugins
-```
-
-Once the tagged package is available in Packagist, a separate tool directory can install it with:
-
-```sh
-composer require --no-scripts --no-plugins "tosundebug/laravel-contractguard:0.1.*"
-php vendor/tosundebug/laravel-contractguard/bin/contractguard --help
 ```
 
 A GitHub source release and Packagist availability are separate publication steps. Repository: [TosunDebug/laravel-contractguard](https://github.com/TosunDebug/laravel-contractguard).

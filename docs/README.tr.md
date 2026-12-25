@@ -1,5 +1,19 @@
 # Laravel ContractGuard — Türkçe
 
+[![CI](https://github.com/TosunDebug/laravel-contractguard/actions/workflows/ci.yml/badge.svg)](https://github.com/TosunDebug/laravel-contractguard/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](../LICENSE)
+
+Uygulamayı ayağa kaldırmadan, Laravel route'unun kabul etmediği bir yöntemle gönderilen Blade formunu bulun. Kurulumdan ([aşağıda](#ayrı-araç-dizinine-kurulum)) sonra, komutun gerçek çıktısı:
+
+```text
+# vendor/tosundebug/laravel-contractguard/examples/broken/form.blade.php GET/HEAD route adresine POST gönderiyor:
+#   <form action="{{ route('entries.index') }}" method="POST">
+$ php vendor/tosundebug/laravel-contractguard/bin/contractguard check --root vendor/tosundebug/laravel-contractguard/examples/broken --inventory vendor/tosundebug/laravel-contractguard/examples/inventory.json --format text
+ContractGuard 0.1.0: findings (exit 1)
+Scope: static declarations and supplied inventory; runtime behavior is not proven.
+form.blade.php:1:1 CG002_METHOD_MISMATCH
+Files: 1; forms: 1; findings: 1; unknowns: 0
+```
+
 ContractGuard statik Blade form beyanları ile sağlanan Laravel route envanteri arasında iki ilişkiyi denetler:
 
 - **CG001_ROUTE_ABSENT:** literal adlandırılmış route, açıkça tam olarak işaretlenmiş envanterde bulunmuyor.
@@ -15,6 +29,17 @@ Composer araç kurulumunu **incelenecek uygulamanın dışında** tutun. CLI, he
 
 PHP 8.3+, mbstring ve Composer 2 gerekir. Bağımlılık sınırları Laravel 12/13 içindir; kaynak lockfile PHP 8.4/Laravel 13 geliştirme çözümüdür. Gerçek platform sonuçlarını CI işlerinden kontrol edin.
 
+Paket henüz Packagist'e kayıtlı değil. Ayrı bir araç dizini, etiketli sürümü Composer VCS deposu üzerinden kurabilir:
+
+```sh
+mkdir contractguard-tool
+cd contractguard-tool
+composer init --no-interaction --name=local/contractguard-tool
+composer config repositories.contractguard vcs https://github.com/TosunDebug/laravel-contractguard
+composer require --no-scripts --no-plugins "tosundebug/laravel-contractguard:0.1.*"
+php vendor/tosundebug/laravel-contractguard/bin/contractguard --help
+```
+
 Kaynak checkout'unda:
 
 ```sh
@@ -26,13 +51,6 @@ PHP 8.3/Laravel 12 çözümü için:
 
 ```sh
 composer update --with "laravel/framework:12.*" --no-scripts --no-plugins
-```
-
-Etiketli paket Packagist'te mevcut olduğunda, ayrı araç dizininde:
-
-```sh
-composer require --no-scripts --no-plugins "tosundebug/laravel-contractguard:0.1.*"
-php vendor/tosundebug/laravel-contractguard/bin/contractguard --help
 ```
 
 GitHub kaynak yayını ve Packagist kullanılabilirliği ayrı adımlardır. Depo: [TosunDebug/laravel-contractguard](https://github.com/TosunDebug/laravel-contractguard).
