@@ -17,6 +17,9 @@
     "stillat/blade-parser": "~2.1.0",
     "laravel/framework": "^12.0 || ^13.0"
   },
+  "conflict": {
+    "nesbot/carbon": "<3.17.0"
+  },
   "autoload": {
     "psr-4": {
       "TosunDebug\\ContractGuard\\": "src/"
