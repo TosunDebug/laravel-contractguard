@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1
+
+### English
+
+- Require Carbon 3.17.0 or later when resolving Laravel dependencies. No changes to Blade checks or report fields.
+
+### Türkçe
+
+- Laravel bağımlılıkları kurulurken Carbon 3.17.0 veya üzeri gerekir. Blade denetimleri ve rapor alanları aynı kaldı.
+
 ## 0.1.0 — initial release candidate
 
 ### English

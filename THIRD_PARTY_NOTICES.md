@@ -32,7 +32,7 @@ The installed license.md files for nette/schema and nette/utils explicitly offer
 | league/uri | 7.10.1 | MIT | [c376d3a2e99e](https://github.com/thephpleague/uri.git) |
 | league/uri-interfaces | 7.10.1 | MIT | [fc6586f43998](https://github.com/thephpleague/uri-interfaces.git) |
 | monolog/monolog | 3.14.0 | MIT | [e371dd283fca](https://github.com/Seldaek/monolog.git) |
-| nesbot/carbon | 3.16.1 | MIT | [c4507bf22f27](https://github.com/CarbonPHP/carbon.git) |
+| nesbot/carbon | 3.17.0 | MIT | [05dde16e4a41](https://github.com/CarbonPHP/carbon.git) |
 | nette/schema | v1.4.0 | BSD-3-Clause OR GPL-2.0-only OR GPL-3.0-only | [af9fa8a86bfc](https://github.com/nette/schema.git) |
 | nette/utils | v4.1.6 | BSD-3-Clause OR GPL-2.0-only OR GPL-3.0-only | [6bf24518accf](https://github.com/nette/utils.git) |
 | nikic/php-parser | v5.10.0 | BSD-3-Clause | [95d3450d7b84](https://github.com/nikic/PHP-Parser.git) |

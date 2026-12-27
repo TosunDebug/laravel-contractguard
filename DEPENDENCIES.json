@@ -1,7 +1,7 @@
 {
   "format": "composer-lock-license-source-snapshot-v1",
   "purpose": "Declared dependency provenance for the committed development resolution; vendor code is not bundled",
-  "composerLockSha256": "2094a2ce5b2eff523ac84a45c7b93afc993e6773ba887c882bd60f696cfed63d",
+  "composerLockSha256": "dd45483623990240708b5d15da2d8caa9240bcd8603222431abdb482d59a1b1e",
   "packages": [
     {
       "name": "brick/math",
@@ -317,14 +317,14 @@
     },
     {
       "name": "nesbot/carbon",
-      "version": "3.16.1",
+      "version": "3.17.0",
       "licenses": [
         "MIT"
       ],
       "source": {
         "type": "git",
         "url": "https://github.com/CarbonPHP/carbon.git",
-        "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766"
+        "reference": "05dde16e4a413e72ac500454b4890fb5e4c27057"
       },
       "direct": false
     },
