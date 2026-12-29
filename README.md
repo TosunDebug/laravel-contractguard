@@ -8,13 +8,15 @@ Find a Blade form that submits with a method its Laravel route does not accept, 
 # vendor/tosundebug/laravel-contractguard/examples/broken/form.blade.php posts to a GET/HEAD route:
 #   <form action="{{ route('entries.index') }}" method="POST">
 $ php vendor/tosundebug/laravel-contractguard/bin/contractguard check --root vendor/tosundebug/laravel-contractguard/examples/broken --inventory vendor/tosundebug/laravel-contractguard/examples/inventory.json --format text
-ContractGuard 0.1.1: findings (exit 1)
+ContractGuard 0.1.2: findings (exit 1)
 Scope: static declarations and supplied inventory; runtime behavior is not proven.
 form.blade.php:1:1 CG002_METHOD_MISMATCH
 Files: 1; forms: 1; findings: 1; unknowns: 0
 ```
 
 ContractGuard checks two relationships between static Blade form declarations and a supplied Laravel route inventory:
+
+Static form method values follow HTML's GET default when empty, valueless or invalid. Character references in those values are decoded. Dynamic method expressions and submitter overrides remain unknown.
 
 - **CG001_ROUTE_ABSENT:** a literal named route is absent from an inventory explicitly marked complete.
 - **CG002_METHOD_MISMATCH:** the unambiguous declared method of a supported request form is absent from its unique supplied route's methods.

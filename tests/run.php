@@ -73,6 +73,21 @@ function writeFixture(string $dir,string $name,string $content): string {
     $path=$dir.'/'.$name;if(!is_dir(dirname($path)))mkdir(dirname($path),0777,true);file_put_contents($path,$content);return $path;
 }
 
+test('literal HTML method defaults and character references', function() {
+    foreach (['PUT', '', 'garbage'] as $method) {
+        $r=one(form("route('entries.index')",$method));
+        equal($r['exit_code'],0,'invalid literal method defaults to GET');
+    }
+    $r=one(form("route('entries.store')",'p&#111;st'));
+    equal($r['exit_code'],0,'HTML character reference resolves before method matching');
+    $r=one(form("route('entries.store')",'PUT'));
+    equal($r['findings'][0]['observed_method'],'GET','invalid literal method is GET');
+    $r=one('<form action="{{ route(\'entries.index\') }}" method></form>');
+    equal($r['exit_code'],0,'valueless method defaults to GET');
+    unknownResult(form("route('entries.store')",'&#112ost'));
+    unknownResult(form("route('entries.store')",'{{ $method }}'));
+});
+
 function fragmentSnapshot(array $fragments): array {
     $position=static fn($p)=>$p===null?null:[$p->startOffset,$p->endOffset,$p->startLine,$p->endLine,$p->startColumn,$p->endColumn];
     $out=[];
@@ -170,10 +185,6 @@ $unknownCases=[
  'uppercase helper unsupported'=>form("ROUTE('entries.store')"),
  'literal URL outside named scope'=>'<form action="/entries" method="POST"></form>',
  'missing action'=>'<form method="POST"></form>',
- 'entity method'=>form("route('entries.store')",'p&#111;st'),
- 'whitespace method'=>form("route('entries.store')",' POST '),
- 'invalid native PATCH'=>form("route('entries.store')",'PATCH'),
- 'empty method'=>form("route('entries.store')",''),
  'dynamic method'=>form("route('entries.store')",'{{ $method }}'),
  'raw hidden method'=>form("route('entries.store')",'POST','<input type="hidden" name="_method" value="PUT">'),
  'encoded hidden method'=>form("route('entries.store')",'POST','<input type="hidden" name="&#95;method" value="PUT">'),

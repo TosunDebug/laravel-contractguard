@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2
+
+### English
+
+- Resolve literal form method character references and HTML's GET default for invalid, empty or valueless methods. Dynamic methods and submitter overrides remain unknown.
+
+### Türkçe
+
+- Sabit form method değerindeki HTML karakter referanslarını ve geçersiz, boş veya değersiz method için HTML GET varsayılanını değerlendir. Dinamik method ve gönderim düğmesinin geçersiz kılmaları belirsiz kalır.
+
 ## 0.1.1
 
 ### English

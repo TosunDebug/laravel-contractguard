@@ -12,6 +12,8 @@ Accepted tags: html, body, main, section, article, div, form, fieldset, legend, 
 
 Tag and attribute names must be unchanged ASCII identifiers. Attribute names are case insensitive for duplicate detection. Values may be quoted or bounded unquoted tokens; whitespace around the equals sign and complex escaping may be unknown. Boolean attributes: required, disabled, readonly, multiple, selected, checked, autofocus, novalidate, formnovalidate and hidden.
 
+The form method attribute may also be valueless. Literal values are HTML-entity decoded before case-insensitive matching; missing, empty and invalid values resolve to GET under HTML's enumerated attribute rules. Values containing an ampersand after decoding remain unknown because semicolon-less references have different parsing rules. Blade expressions in the method attribute remain unknown.
+
 Any form/formaction/formmethod/formenctype/dirname attribute, on*/hx-/x-/v- behavior, disabled fieldset, duplicate attribute, unsupported tag, source mapping failure or unaccounted markup is unknown. Control names are decoded for HTML entities, then must use a simple ASCII identifier; _method names are unknown even when encoded. Array-like, whitespace and dynamic control names remain unknown.
 
 Regular echoes are supported only when they occupy a form's entire action value. @csrf and @method must be direct form children. Other Blade constructs, PHP, comments, scripts, textarea, templates, foreign namespaces and custom tags are unknown. A literal @method on POST supports PUT/PATCH/DELETE only, with default URL-encoded or multipart encoding. Multiple directives or other encodings are unknown.

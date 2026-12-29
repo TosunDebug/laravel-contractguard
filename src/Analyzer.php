@@ -29,8 +29,12 @@ final class Analyzer
                     $method = 'GET';
                     if (isset($form['attrs']['method'])) {
                         $value = $form['attrs']['method']['value'];
-                        if (!is_string($value) || !preg_match('/\A(?:GET|POST|DIALOG)\z/iD', $value)) throw new Unknown('unsupported_form_method');
-                        $method = strtoupper($value);
+                        if ($value !== null && !is_string($value)) throw new Unknown('unsupported_form_method');
+                        $value = html_entity_decode($value ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                        // PHP's entity decoder is stricter than HTML tokenization for
+                        // some semicolon-less references, so don't guess their value.
+                        if (str_contains($value, '&')) throw new Unknown('unsupported_form_method');
+                        $method = preg_match('/\A(?:GET|POST|DIALOG)\z/iD', $value) ? strtoupper($value) : 'GET';
                     }
                     if ($method === 'DIALOG') {
                         if ($form['methods'] !== []) throw new Unknown('method_directive_in_non_request_form');

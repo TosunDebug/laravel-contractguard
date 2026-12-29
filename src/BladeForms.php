@@ -71,7 +71,7 @@ final class BladeForms
                 if (in_array($key, ['form','formaction','formmethod','formenctype','dirname'], true)) throw new Unknown('form_association_or_submitter_override');
                 $value = null; $valueStart = null; $valueEnd = null;
                 if (count($parts) === 1) {
-                    if (!in_array($key, self::BOOLEAN_ATTRIBUTES, true)) throw new Unknown('unsupported_boolean_attribute');
+                    if (!in_array($key, self::BOOLEAN_ATTRIBUTES, true) && !($tag === 'form' && $key === 'method')) throw new Unknown('unsupported_boolean_attribute');
                 } else {
                     $encoded = $parts[1]; $quote = $encoded[0] ?? '';
                     if ($quote === '"' || $quote === "'") {

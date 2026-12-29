@@ -5,7 +5,7 @@ namespace TosunDebug\ContractGuard;
 final class Cli
 {
     private const HELP = <<<'TEXT'
-ContractGuard 0.1.1 — bounded static Blade declarations
+ContractGuard 0.1.2 — bounded static Blade declarations
 
 Usage:
   contractguard check --root DIR --inventory FILE [--format json|text]
