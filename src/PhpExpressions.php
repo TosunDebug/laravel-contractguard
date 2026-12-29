@@ -23,9 +23,25 @@ final class PhpExpressions
         $expr = $this->expression($inner);
         if (!$expr instanceof Node\Expr\FuncCall || !$expr->name instanceof Node\Name || $expr->name instanceof Node\Name\Relative || $expr->name->toString() !== 'route') throw new Unknown('unsupported_route_expression');
         if (count($expr->args) < 1 || count($expr->args) > 3) throw new Unknown('unsupported_route_arguments');
-        foreach ($expr->args as $arg) if (!$arg instanceof Node\Arg || $arg->unpack || $arg->name !== null) throw new Unknown('unsupported_route_arguments');
-        if (!$expr->args[0]->value instanceof Node\Scalar\String_) throw new Unknown('dynamic_route_name');
-        $name = $expr->args[0]->value->value;
+        // Bind only the documented helper signature. Never run parameter expressions.
+        $signature = ['name', 'parameters', 'absolute'];
+        $bound = [];
+        $named = false;
+        foreach ($expr->args as $index => $arg) {
+            if (!$arg instanceof Node\Arg || $arg->unpack || $arg->byRef) throw new Unknown('unsupported_route_arguments');
+            if ($arg->name !== null) {
+                $named = true;
+                $key = $arg->name->toString();
+            } else {
+                if ($named) throw new Unknown('unsupported_route_arguments');
+                $key = $signature[$index];
+            }
+            if (!in_array($key, $signature, true) || isset($bound[$key])) throw new Unknown('unsupported_route_arguments');
+            $bound[$key] = $arg->value;
+        }
+        if (!isset($bound['name'])) throw new Unknown('unsupported_route_arguments');
+        if (!$bound['name'] instanceof Node\Scalar\String_) throw new Unknown('dynamic_route_name');
+        $name = $bound['name']->value;
         if (!Inventory::validName($name)) throw new Unknown('unsupported_route_name');
         return $name;
     }

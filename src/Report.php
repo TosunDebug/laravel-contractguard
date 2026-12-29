@@ -4,7 +4,7 @@ namespace TosunDebug\ContractGuard;
 
 final class Report
 {
-    public const VERSION = '0.1.2';
+    public const VERSION = '0.2.0';
 
     public static function empty(): array
     {

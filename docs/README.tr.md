@@ -10,7 +10,7 @@ Uygulamayı ayağa kaldırmadan, Laravel route'unun kabul etmediği bir yönteml
 # vendor/tosundebug/laravel-contractguard/examples/broken/form.blade.php GET/HEAD route adresine POST gönderiyor:
 #   <form action="{{ route('entries.index') }}" method="POST">
 $ php vendor/tosundebug/laravel-contractguard/bin/contractguard check --root vendor/tosundebug/laravel-contractguard/examples/broken --inventory vendor/tosundebug/laravel-contractguard/examples/inventory.json --format text
-ContractGuard 0.1.2: findings (exit 1)
+ContractGuard 0.2.0: findings (exit 1)
 Scope: static declarations and supplied inventory; runtime behavior is not proven.
 form.blade.php:1:1 CG002_METHOD_MISMATCH
 Files: 1; forms: 1; findings: 1; unknowns: 0
@@ -121,7 +121,7 @@ Exporter yalnız koleksiyon metadata'sını okur; uygulama başlatmaz veya route
 
 ## Destek ve açık belirsizlik
 
-Request form action'ı tek regular Blade echo içindeki positional `route('literal.name', ...)` veya `\route('literal.name', ...)` olmalıdır. PHP ifadesi AST ile ayrıştırılır, çalıştırılmaz. Bu, standart helper varsayımı altında sözdizimi tanımasıdır; uygulamanın helper değiştirmediğinin kanıtı değildir.
+Request form action'ı tek regular Blade echo içindeki `route(name: 'entries.store', absolute: false)`, `route('literal.name', ...)` veya `\route('literal.name', ...)` olmalıdır. PHP ifadesi AST ile ayrıştırılır, çalıştırılmaz. Bu, standart helper varsayımı altında sözdizimi tanımasıdır; uygulamanın helper değiştirmediğinin kanıtı değildir.
 
 GET/POST değerlerinde ASCII büyük/küçük harf farkı yoktur; eksik method GET'tir. Tek literal `@method('PUT'|'PATCH'|'DELETE')`, POST formunun doğrudan çocuğu olmalıdır; varsayılan URL-encoded veya multipart encoding gerekir. Standart davranış [Laravel routing belgesinde](https://laravel.com/docs/13.x/routing#form-method-spoofing) açıklanır. method=dialog non_request sayılır ve request-form kurallarından çıkarılır.
 

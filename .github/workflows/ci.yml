@@ -25,7 +25,7 @@ jobs:
             framework: '13.*'
     runs-on: ${{ matrix.os }}
     env:
-      COMPOSER_ROOT_VERSION: '0.1.1'
+      COMPOSER_ROOT_VERSION: '0.2.0'
       CG_TEST_RESULT_FILE: test-results.json
       CG_BENCHMARK_RESULT_FILE: benchmark-results.json
     steps:
@@ -42,7 +42,7 @@ jobs:
         run: |
           php -r 'exit(hash_file("sha256", "composer.lock") === json_decode(file_get_contents("DEPENDENCIES.json"), true)["composerLockSha256"] ? 0 : 1);'
       - name: Archive the committed lock before resolving matrix dependencies
-        run: composer archive --format=zip --dir=artifacts --file=tosundebug-laravel-contractguard-0.1.1
+        run: composer archive --format=zip --dir=artifacts --file=tosundebug-laravel-contractguard-0.2.0
       - name: Resolve explicit framework matrix
         run: composer update --with "laravel/framework:${{ matrix.framework }}" --no-scripts --no-plugins --prefer-dist --no-interaction --no-progress
       - name: PHP syntax
