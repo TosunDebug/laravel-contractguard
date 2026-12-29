@@ -1,5 +1,7 @@
 # Laravel ContractGuard — Türkçe
 
+Sabit form method değeri boş, değersiz veya geçersizse HTML gereğince GET kullanılır. Değerdeki karakter referansları çözülür. Dinamik method ve gönderim düğmesinin geçersiz kılmaları belirsiz kalır.
+
 [![CI](https://github.com/TosunDebug/laravel-contractguard/actions/workflows/ci.yml/badge.svg)](https://github.com/TosunDebug/laravel-contractguard/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](../LICENSE)
 
 Uygulamayı ayağa kaldırmadan, Laravel route'unun kabul etmediği bir yöntemle gönderilen Blade formunu bulun. Kurulumdan ([aşağıda](#ayrı-araç-dizinine-kurulum)) sonra, komutun gerçek çıktısı:
@@ -8,7 +10,7 @@ Uygulamayı ayağa kaldırmadan, Laravel route'unun kabul etmediği bir yönteml
 # vendor/tosundebug/laravel-contractguard/examples/broken/form.blade.php GET/HEAD route adresine POST gönderiyor:
 #   <form action="{{ route('entries.index') }}" method="POST">
 $ php vendor/tosundebug/laravel-contractguard/bin/contractguard check --root vendor/tosundebug/laravel-contractguard/examples/broken --inventory vendor/tosundebug/laravel-contractguard/examples/inventory.json --format text
-ContractGuard 0.1.1: findings (exit 1)
+ContractGuard 0.1.2: findings (exit 1)
 Scope: static declarations and supplied inventory; runtime behavior is not proven.
 form.blade.php:1:1 CG002_METHOD_MISMATCH
 Files: 1; forms: 1; findings: 1; unknowns: 0
