@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+### English
+
+Recognize named PHP arguments in Laravel route helper calls and check literal names even when arguments are reordered.
+
+### Türkçe
+
+Laravel route yardımcısında adlandırılmış PHP argümanlarını tanır. Argümanlar farklı sırada verilse de sabit rota adlarını denetler.
+
 ## 0.1.2
 
 ### English

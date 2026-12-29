@@ -73,6 +73,19 @@ function writeFixture(string $dir,string $name,string $content): string {
     $path=$dir.'/'.$name;if(!is_dir(dirname($path)))mkdir(dirname($path),0777,true);file_put_contents($path,$content);return $path;
 }
 
+test('standard route helper binds positional and named arguments without evaluation', function(){
+    foreach (["route(name: 'entries.store')","route(absolute: false, name: 'entries.store')",
+        "route('entries.store', absolute: false)","route(parameters: build_params(), name: 'entries.store')"] as $expr) {
+        equal(one(form($expr))['exit_code'],0,$expr);
+    }
+    $r=one(form("route(name: 'entries.index')"));
+    equal($r['exit_code'],1);equal($r['findings'][0]['rule_id'],'CG002_METHOD_MISMATCH');
+});
+test('ambiguous route arguments never produce findings', function(){
+    foreach (["route('entries.index',name:'entries.store')","route(name: 'entries.store',name: 'entries.index')",
+        "route(absolute: false)","route(name: dynamicName())","route(...names())","route(name:'entries.index', [])",
+        "route(NAME:'entries.index')","route('entries.index', [], parameters: [])"] as $expr) unknownResult(form($expr));
+});
 test('literal HTML method defaults and character references', function() {
     foreach (['PUT', '', 'garbage'] as $method) {
         $r=one(form("route('entries.index')",$method));
@@ -175,7 +188,7 @@ $unknownCases=[
  'concatenated route'=>form("route('entries.'.'store')"),
  'spread route'=>form('route(...$args)'),
  'later spread route'=>form("route('entries.store', ...".'$args'.")"),
- 'named route argument'=>form("route(name: 'entries.store')"),
+ 'unknown named route argument'=>form("route(target: 'entries.store')"),
  'namespaced route'=>form("App\\route('entries.store')"),
  'namespace relative route'=>form("namespace\\route('entries.store')"),
  'static route call'=>form("Router::route('entries.store')"),

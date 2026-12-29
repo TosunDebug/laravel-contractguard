@@ -8,7 +8,7 @@ Find a Blade form that submits with a method its Laravel route does not accept, 
 # vendor/tosundebug/laravel-contractguard/examples/broken/form.blade.php posts to a GET/HEAD route:
 #   <form action="{{ route('entries.index') }}" method="POST">
 $ php vendor/tosundebug/laravel-contractguard/bin/contractguard check --root vendor/tosundebug/laravel-contractguard/examples/broken --inventory vendor/tosundebug/laravel-contractguard/examples/inventory.json --format text
-ContractGuard 0.1.2: findings (exit 1)
+ContractGuard 0.2.0: findings (exit 1)
 Scope: static declarations and supplied inventory; runtime behavior is not proven.
 form.blade.php:1:1 CG002_METHOD_MISMATCH
 Files: 1; forms: 1; findings: 1; unknowns: 0
@@ -136,7 +136,7 @@ The exporter reads collection metadata only. It does not bootstrap an applicatio
 
 ## Supported declarations and honest unknowns
 
-A request form needs a whole regular Blade echo containing positional `route('literal.name', ...)` or `\route('literal.name', ...)` as its action. PHP expressions are parsed with an AST and never evaluated. This recognizes syntax under the stated standard-helper assumption; it does not prove that application code has not replaced a helper.
+A request form needs a whole regular Blade echo containing a call such as `route(name: 'entries.store', absolute: false)`, `route('literal.name', ...)` or `\route('literal.name', ...)` as its action. PHP expressions are parsed with an AST and never evaluated. This recognizes syntax under the stated standard-helper assumption; it does not prove that application code has not replaced a helper.
 
 Native GET/POST values are ASCII case insensitive; a missing method means GET. A single literal `@method('PUT'|'PATCH'|'DELETE')` must be a direct child of a POST form. The default URL-encoded or multipart encoding is required for this spoofing path. The standard behavior is described in [Laravel's routing documentation](https://laravel.com/docs/13.x/routing#form-method-spoofing). `method=dialog` is counted as non_request and excluded from the request-form rules.
 
