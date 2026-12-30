@@ -38,7 +38,7 @@ mkdir contractguard-tool
 cd contractguard-tool
 composer init --no-interaction --name=local/contractguard-tool
 composer config repositories.contractguard vcs https://github.com/TosunDebug/laravel-contractguard
-composer require --no-scripts --no-plugins "tosundebug/laravel-contractguard:0.1.*"
+composer require --no-scripts --no-plugins "tosundebug/laravel-contractguard:0.2.*"
 php vendor/tosundebug/laravel-contractguard/bin/contractguard --help
 ```
 
@@ -156,6 +156,10 @@ php tests/benchmark.php
 Testler iki kuralı, unknown'ları, UTF-8/CRLF konumlarını, gerçek CLI exit/çıktılarını, kaynak değişmezliğini, hedef autoload marker'larını, bağlantı reddini ve güvenilir framework export/import/compiler davranışını kapsar. CI matrisi Ubuntu PHP 8.3/Laravel 12, Ubuntu PHP 8.4/Laravel 13 ve Windows PHP 8.4/Laravel 13 olarak yapılandırılmıştır. Yapılandırma, başarılı koşum kanıtı değildir; gerçek iş sonuçları esas alınır.
 
 Benchmark sentetik 100 form/500 route ile üç ölçüm yapar; hedef medyan 5 saniyenin ve peak memory 256 MiB'ın altıdır. Evrensel hız vaadi değildir.
+
+## Ücretli tamamlayıcı
+
+[Route Compare](https://tools.webboss.com.tr/tr/tools/route-compare) bu projeden ayrı, ücretli bir üründür. Sürümler arası php artisan route:list çıktısını karşılaştır. Silinen rotayı, kaybolan auth’u, yeni zorunlu alanı gör; CI’da derlemeyi durdur. Satış henüz açılmadı. Bu depo ücretsiz ve MIT lisanslı kalır.
 
 ## Lisans ve kaynak kökeni
 
