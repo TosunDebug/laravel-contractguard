@@ -38,7 +38,7 @@ mkdir contractguard-tool
 cd contractguard-tool
 composer init --no-interaction --name=local/contractguard-tool
 composer config repositories.contractguard vcs https://github.com/TosunDebug/laravel-contractguard
-composer require --no-scripts --no-plugins "tosundebug/laravel-contractguard:0.1.*"
+composer require --no-scripts --no-plugins "tosundebug/laravel-contractguard:0.2.*"
 php vendor/tosundebug/laravel-contractguard/bin/contractguard --help
 ```
 
@@ -171,6 +171,10 @@ php tests/benchmark.php
 The test suite exercises both rules, unknown handling, original UTF-8/CRLF positions, real CLI exits/output behavior, source preservation, target-autoload markers, source link rejection and trusted framework export/import/compiler behavior. CI is configured for Ubuntu PHP 8.3/Laravel 12, Ubuntu PHP 8.4/Laravel 13 and Windows PHP 8.4/Laravel 13. A configured job is not evidence of a passed run; use the actual job results.
 
 The benchmark is a synthetic 100-form/500-route corpus with three measured runs and a 5-second median / 256-MiB peak acceptance target, not a universal speed promise.
+
+## Paid companion
+
+[Route Compare](https://tools.webboss.com.tr/tools/route-compare) is a separate paid product. Compare php artisan route:list between releases. See removed routes, lost auth middleware and newly required fields, then stop the build in CI. Sales are not open yet. This repository stays free under the MIT license.
 
 ## License and contribution provenance
 
